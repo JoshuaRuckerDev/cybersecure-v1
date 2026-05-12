@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <title>CyberSecure Access</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="login-page">
 
 
   <div class="container">
@@ -21,16 +21,20 @@
   <!-- NEW: Show/Hide Password Toggle
        checkbox lets user choose an option
        id="togglePassword" will be used in JavaScript -->
-  <label>
-    <input type="checkbox" id="togglePassword">
-    Show Password
-  </label>
+  
+  <div class="checkbox-row">
+    <label>
+      <input type="checkbox" id="togglePassword">
+      Show Password
+    </label>
+  </div>
 
   <!-- Button to submit the password -->
-  <button id="loginBtn">Access System</button>
+  <div class="button-group">
+    <button id="loginBtn">Access System</button>
 
-  <button id="resetBtn">Reset System</button>
-
+    <button id="resetBtn">Reset System</button>
+  </div>
   <!-- This will display messages like "Access Granted" -->
   <p id="status"></p>
 

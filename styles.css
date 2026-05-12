@@ -1,4 +1,4 @@
-body {
+.login-page {
   background: #0a0f1c;
   color: #00ffcc;
   font-family: Arial;
@@ -6,6 +6,47 @@ body {
   flex-direction: column;
   align-items: center;
   padding-top: 80px;
+}
+
+.dashboard-page {
+  background: #0a0f1c;
+  color: #00ffcc;
+  font-family: Arial;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+}
+
+.login-page .container {
+  background: #111827;
+  padding: 40px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+}
+
+.login-page input {
+  width: 90%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+.login-page button {
+  margin-top: 15px;
+}
+
+.login-page .checkbox-row {
+  margin-top: 15px;
+}
+
+.login-page .button-group {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }
 
 .transactionInput,
