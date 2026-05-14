@@ -18,6 +18,10 @@
   padding-top: 80px;
 }
 
+.container {
+  text-align: center;
+}
+
 .login-page .container {
   background: #111827;
   padding: 40px;
@@ -49,19 +53,40 @@
   gap: 10px;
 }
 
-.transactionInput,
-.riskResult,
-.explanation,
-.history {
+.dashboard-page .panel {
+  background: #111827;
+  padding: 25px;
+  border-radius: 16px;
+  width: 350px;
   margin-top: 25px;
   text-align: center;
 }
 
-.transactionInput input {
-  width: 250px;
+.dashboard-page .transaction-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.container {
+.dashboard-page .transaction-row input {
+  width: 230px;
+}
+
+.dashboard-page .results-panel {
+  min-height: 180px;
+}
+
+.dashboard-page .history-panel {
+  min-height: 120px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.riskResult,
+.explanation {
+  margin-top: 25px;
   text-align: center;
 }
 
@@ -73,9 +98,6 @@ input {
 button {
   padding: 10px 20px;
   cursor: pointer;
-}
-
-button {
   background: #00ffcc;
   border: none;
   color: black;
@@ -92,6 +114,7 @@ button:disabled {
 #resetBtn {
   margin-left: 10px;
 }
+
 #riskResult.safe {
   color: lime;
   font-weight: bold;
@@ -102,18 +125,46 @@ button:disabled {
 #riskResult.warning {
   color: orange;
   font-weight: bold;
+  font-size: 24px;
+  margin-top: 5px;
 }
 
 #riskResult.dangerous {
   color: red;
   font-weight: bold;
+  font-size: 24px;
+  margin-top: 5px;
 }
 
 #riskResult.unknown {
   color: gray;
   font-weight: bold;
+  font-size: 24px;
+  margin-top: 5px;
 }
 
 #explanation {
   opacity: 0.9;
+}
+
+#historyToggle {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.dashboard-page #historyList {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.dashboard-page #historyList li {
+  background: #0a0f1c;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
 }

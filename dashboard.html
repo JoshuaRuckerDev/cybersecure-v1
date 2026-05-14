@@ -12,13 +12,18 @@
   </div>
 
   <!--Transaction Section-->
-  <div class="transactionInput">
+<!--Transaction Section-->
+  <div class="panel transaction-panel">
     <p>Transaction</p>
-    <input id="transactionInput" type="text" placeholder="Enter transaction..." />
 
-    <button id="analyzeBtn">Analyze</button>
+    <div class="transaction-row">
+      <input id="transactionInput" type="text" placeholder="Enter transaction..." />
+      <button id="analyzeBtn">Analyze</button>
+    </div>
   </div>
   <!--Risk Section-->
+  
+  <div class="panel results-panel">
   
   <div class="riskResult">
     <p>Risk Result</p>
@@ -29,10 +34,11 @@
     <p>Explanation</p>
     <p id="explanation">Waiting...</p>
   </div>
+
+  </div>
   <!--History (Placeholder)-->
-  <div class="history">
-    <p>History</p>
-    <p>Show History ⬇️</p>
+  <div class="panel history-panel">
+    <p id="historyToggle">History ⬇️</p>
     <ul id="historyList"></ul>
   </div>
 

@@ -9,7 +9,6 @@ const status = document.getElementById("status");
 
 // RUN LOGIN LOGIC ONLY IF ELEMENTS EXIST
 if (passwordInput && togglePassword && button && resetBtn && status) {
-
   togglePassword.addEventListener("change", () => {
     if (togglePassword.checked) {
       passwordInput.type = "text";
@@ -29,7 +28,6 @@ if (passwordInput && togglePassword && button && resetBtn && status) {
       setTimeout(() => {
         window.location.href = "dashboard.html";
       }, 1000);
-
     } else {
       attempts++;
       status.textContent = `🔴 Access Denied (${attempts}/3)`;
@@ -61,48 +59,77 @@ const analyzeBtn = document.getElementById("analyzeBtn");
 const riskResult = document.getElementById("riskResult");
 const explanation = document.getElementById("explanation");
 const historyList = document.getElementById("historyList");
+const historyToggle = document.getElementById("historyToggle");
+
+// STORE TRANSACTION HISTORY
+let transactionHistory = [];
+let showFullHistory = false;
 
 // RUN DASHBOARD LOGIC ONLY IF ELEMENTS EXIST
-if (transactionInput && analyzeBtn && riskResult && explanation && historyList) {
-
+if (transactionInput && analyzeBtn && riskResult && explanation && historyList && historyToggle) {
   analyzeBtn.addEventListener("click", function () {
-
     if (transactionInput.value.trim() === "") {
       return;
     }
 
     const text = transactionInput.value.toLowerCase();
 
-    // CLEAR OLD STYLES
     riskResult.classList.remove("safe", "warning", "dangerous", "unknown");
 
     if (text.includes("unlimited")) {
       riskResult.textContent = "DANGEROUS";
       explanation.textContent = "Do not approve.";
       riskResult.classList.add("dangerous");
-
     } else if (text.includes("approve")) {
       riskResult.textContent = "WARNING";
       explanation.textContent = "Pause and review.";
       riskResult.classList.add("warning");
-
     } else if (text.includes("transfer")) {
       riskResult.textContent = "SAFE";
       explanation.textContent = "Verify the address before sending.";
       riskResult.classList.add("safe");
-
     } else {
       riskResult.textContent = "UNKNOWN";
       explanation.textContent = "CyberSecure cannot identify this transaction yet.";
       riskResult.classList.add("unknown");
     }
 
-    // ADD History 
-    const historyItem = document.createElement("li");
-    historyItem.textContent = transactionInput.value + " -> " + riskResult.textContent;
-    historyList.appendChild(historyItem); 
+    const historyText = transactionInput.value + " -> " + riskResult.textContent;
 
-    // CLEAR INPUT
+    transactionHistory.unshift(historyText);
+
+    if (transactionHistory.length > 5) {
+      transactionHistory.pop();
+    }
+
+    renderHistory();
+
     transactionInput.value = "";
   });
+
+  historyToggle.addEventListener("click", function () {
+    showFullHistory = !showFullHistory;
+
+    if (showFullHistory) {
+      historyToggle.textContent = "History ⬆️";
+    } else {
+      historyToggle.textContent = "History ⬇️";
+    }
+
+    renderHistory();
+  });
+
+  function renderHistory() {
+    historyList.innerHTML = "";
+
+    const itemsToShow = showFullHistory
+      ? transactionHistory
+      : transactionHistory.slice(0, 1);
+
+    itemsToShow.forEach(function (item) {
+      const historyItem = document.createElement("li");
+      historyItem.textContent = item;
+      historyList.appendChild(historyItem);
+    });
+  }
 }
